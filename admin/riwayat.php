@@ -4,9 +4,9 @@ require_once '../config/database.php';
 checkRole('admin');
 
 // Filter
-$tanggal_awal = $_GET['tanggal_awal'] ?? date('Y-m-01');
-$tanggal_akhir = $_GET['tanggal_akhir'] ?? date('Y-m-d');
-$jenis = $_GET['jenis'] ?? 'semua';
+$tanggal_awal = isset($_GET['tanggal_awal']) ? $_GET['tanggal_awal'] : date('Y-m-01');
+$tanggal_akhir = isset($_GET['tanggal_akhir']) ? $_GET['tanggal_akhir'] : date('Y-m-d');
+$jenis = isset($_GET['jenis']) ? $_GET['jenis'] : 'semua';
 
 // Query riwayat transaksi
 $query = "SELECT 

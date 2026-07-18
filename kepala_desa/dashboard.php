@@ -169,7 +169,8 @@ $jenisTerbanyak = $pdo->query($queryJenis)->fetchAll();
             for ($i = 1; $i <= 12; $i++) {
                 $stmt = $pdo->prepare("SELECT SUM(total_berat) as total FROM transaksi_setor WHERE MONTH(tanggal_transaksi) = ? AND YEAR(tanggal_transaksi) = YEAR(CURDATE())");
                 $stmt->execute([$i]);
-                $bulan[] = $stmt->fetch()['total'] ?? 0;
+                $res = $stmt->fetch();
+                $bulan[] = ($res && $res['total']) ? $res['total'] : 0;
             }
             echo json_encode($bulan);
         ?>;
@@ -234,7 +235,8 @@ $jenisTerbanyak = $pdo->query($queryJenis)->fetchAll();
             for ($i = 1; $i <= 12; $i++) {
                 $stmt = $pdo->prepare("SELECT SUM(total_harga) as total FROM transaksi_setor WHERE MONTH(tanggal_transaksi) = ? AND YEAR(tanggal_transaksi) = YEAR(CURDATE())");
                 $stmt->execute([$i]);
-                $pendapatan[] = $stmt->fetch()['total'] ?? 0;
+                $res = $stmt->fetch();
+                $pendapatan[] = ($res && $res['total']) ? $res['total'] : 0;
             }
             echo json_encode($pendapatan);
         ?>;

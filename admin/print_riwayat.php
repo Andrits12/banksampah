@@ -3,7 +3,7 @@
 require_once '../config/database.php';
 checkRole('admin');
 
-$id_nasabah = $_GET['id'] ?? 0;
+$id_nasabah = isset($_GET['id']) ? $_GET['id'] : 0;
 
 if ($id_nasabah == 0) {
     header('Location: nasabah.php');

@@ -5,7 +5,7 @@ checkRole('admin');
 
 // Proses CRUD Nasabah
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $action = $_POST['action'] ?? '';
+    $action = isset($_POST['action']) ? $_POST['action'] : '';
     
     if ($action == 'tambah') {
         $no_rekening = generateNoTransaksi('NSB');
@@ -318,7 +318,7 @@ if (isset($_GET['lihat_riwayat'])) {
                                                     <?php endif; ?>
                                                 <?php endif; ?>
                                             </td>
-                                            <td><?= $r['petugas'] ?? '-' ?></td>
+                                            <td><?= isset($r['petugas']) && $r['petugas'] ? $r['petugas'] : '-' ?></td>
                                             <td>
                                                 <strong class="<?= isset($r['id_transaksi']) ? 'text-success' : 'text-danger' ?>">
                                                     Rp <?= number_format($r['nominal'], 0, ',', '.') ?>

@@ -5,7 +5,7 @@ checkRole('admin');
 
 // Proses CRUD Petugas
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $action = $_POST['action'] ?? '';
+    $action = isset($_POST['action']) ? $_POST['action'] : '';
     
     if ($action == 'tambah') {
         $username = $_POST['username'];

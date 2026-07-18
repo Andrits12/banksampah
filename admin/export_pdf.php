@@ -3,8 +3,8 @@
 require_once '../config/database.php';
 checkRole('admin');
 
-$tanggal_awal = $_GET['tanggal_awal'] ?? date('Y-m-01');
-$tanggal_akhir = $_GET['tanggal_akhir'] ?? date('Y-m-d');
+$tanggal_awal = isset($_GET['tanggal_awal']) ? $_GET['tanggal_awal'] : date('Y-m-01');
+$tanggal_akhir = isset($_GET['tanggal_akhir']) ? $_GET['tanggal_akhir'] : date('Y-m-d');
 
 // Gunakan library DomPDF
 require_once '../../vendor/autoload.php';
