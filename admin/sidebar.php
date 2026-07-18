@@ -41,17 +41,17 @@ echo "<!-- DEBUG: File = " . basename($_SERVER['PHP_SELF']) . " -->";
             <!-- SETOR SAMPAH - Admin & Petugas -->
             <?php if ($role == 'admin' || $role == 'petugas'): ?>
             <li class="nav-item">
-                <a class="nav-link <?php echo in_array($current_page, ['setor_nasabah.php', 'setor_pengepul.php']) ? 'active' : ''; ?>" href="#setorSubmenu" data-bs-toggle="collapse" aria-expanded="true">
+                <a class="nav-link <?php echo in_array($current_page, ['setor.php', 'penjualan_sampah.php']) ? 'active' : ''; ?>" href="#setorSubmenu" data-bs-toggle="collapse" aria-expanded="true">
                     <i class="bi bi-arrow-left-right"></i> Setor Sampah <i class="bi bi-chevron-down float-end"></i>
                 </a>
                 <ul class="nav flex-column collapse show" id="setorSubmenu" style="padding-left: 20px;">
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $current_page == 'setor_nasabah.php' ? 'active' : ''; ?>" href="setor_nasabah.php">
+                        <a class="nav-link <?php echo $current_page == 'setor.php' ? 'active' : ''; ?>" href="setor.php">
                             <i class="bi bi-box-arrow-in-right text-success"></i> Nasabah → Bank
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $current_page == 'setor_pengepul.php' ? 'active' : ''; ?>" href="setor_pengepul.php">
+                        <a class="nav-link <?php echo $current_page == 'penjualan_sampah.php' ? 'active' : ''; ?>" href="penjualan_sampah.php">
                             <i class="bi bi-box-arrow-right text-warning"></i> Bank → Pengepul
                         </a>
                     </li>

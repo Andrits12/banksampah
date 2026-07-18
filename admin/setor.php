@@ -1,7 +1,7 @@
 <?php
 // admin/setor.php - REVISI dengan notifikasi sukses dan tombol kembali
 require_once '../config/database.php';
-checkRole('admin');
+checkAccess(['admin', 'petugas']);
 
 // Get data untuk dropdown
 $nasabah = $pdo->query("SELECT * FROM nasabah WHERE status='aktif' ORDER BY nama")->fetchAll();

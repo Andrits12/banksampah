@@ -1,7 +1,7 @@
 <?php
 // admin/penjualan_sampah.php
 require_once '../config/database.php';
-checkRole('admin');
+checkAccess(['admin', 'petugas']);
 
 // Proses tambah penjualan
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['action'] == 'tambah') {

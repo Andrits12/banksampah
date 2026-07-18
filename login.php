@@ -10,6 +10,8 @@ if (isset($_SESSION['role'])) {
         header('Location: petugas/dashboard.php');
     } elseif ($_SESSION['role'] == 'kepala_desa') {
         header('Location: kepala_desa/dashboard.php');
+    } elseif ($_SESSION['role'] == 'nasabah') {
+        header('Location: nasabah/dashboard.php');
     }
     exit();
 }
@@ -43,7 +45,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             }
             exit();
         } else {
-            $error = 'Username atau password salah!';
+            // Check nasabah
+            $stmt = $pdo->prepare("SELECT * FROM nasabah WHERE nama = ? AND password = MD5(?)");
+            $stmt->execute([$username, $password]);
+            $nasabah = $stmt->fetch();
+            
+            if ($nasabah) {
+                $_SESSION['user_id'] = $nasabah['id_nasabah'];
+                $_SESSION['username'] = $nasabah['no_rekening'];
+                $_SESSION['nama'] = $nasabah['nama'];
+                $_SESSION['role'] = 'nasabah';
+                header('Location: nasabah/dashboard.php');
+                exit();
+            } else {
+                $error = 'Username atau password salah!';
+            }
         }
     }
 }
@@ -131,7 +147,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <div class="text-center">
                             <small class="text-muted">
                                 <i class="bi bi-info-circle"></i> 
-                                Demo: admin/admin123 | petugas1/petugas123 | kades/kades123
+                                Demo Petugas: admin/admin123 | petugas1/petugas123<br>
+                                Demo Warga: (Gunakan Nama Warga, cth: bima sakti) / Password: 12345
                             </small>
                         </div>
                     </div>
