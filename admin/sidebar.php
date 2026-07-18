@@ -3,8 +3,7 @@
 $current_page = basename($_SERVER['PHP_SELF']);
 $current_query = $_SERVER['QUERY_STRING'];
 $role = isset($_SESSION['role']) ? $_SESSION['role'] : '';
-echo "<!-- DEBUG: Role = " . ($_SESSION['role'] ?? 'TIDAK ADA SESSION') . " -->";
-echo "<!-- DEBUG: File = " . basename($_SERVER['PHP_SELF']) . " -->";
+
 
 // Debug - untuk cek apakah role terbaca
 // echo "<!-- Role: " . $role . " -->";

@@ -4087,3 +4087,74 @@ Stack trace:
 [Sun Jul 19 01:23:13 2026] [::1]:37414 Accepted
 [Sun Jul 19 01:23:13 2026] [::1]:37414 [200]: GET /nasabah/dashboard.php
 [Sun Jul 19 01:23:13 2026] [::1]:37414 Closing
+[Sun Jul 19 01:28:03 2026] [::1]:34294 Accepted
+[Sun Jul 19 01:28:04 2026] [::1]:34294 [302]: GET /logout.php
+[Sun Jul 19 01:28:04 2026] [::1]:34294 Closing
+[Sun Jul 19 01:28:04 2026] [::1]:34296 Accepted
+[Sun Jul 19 01:28:04 2026] [::1]:34296 [200]: GET /login.php
+[Sun Jul 19 01:28:04 2026] [::1]:34296 Closing
+[Sun Jul 19 01:28:04 2026] [::1]:34306 Accepted
+[Sun Jul 19 01:28:04 2026] [::1]:34306 [302]: GET /favicon.ico
+[Sun Jul 19 01:28:04 2026] [::1]:34306 Closing
+[Sun Jul 19 01:28:04 2026] [::1]:34314 Accepted
+[Sun Jul 19 01:28:04 2026] [::1]:34314 [200]: GET /login.php
+[Sun Jul 19 01:28:04 2026] [::1]:34314 Closing
+[Sun Jul 19 01:29:16 2026] [::1]:49788 Accepted
+[Sun Jul 19 01:29:16 2026] [::1]:49788 [302]: POST /login.php
+[Sun Jul 19 01:29:16 2026] [::1]:49788 Closing
+[Sun Jul 19 01:29:16 2026] [::1]:49792 Accepted
+[Sun Jul 19 01:29:16 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:29:16 2026] [::1]:49792 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:29:16 2026] [::1]:49792 Closing
+[Sun Jul 19 01:29:16 2026] [::1]:49808 Accepted
+[Sun Jul 19 01:29:16 2026] [::1]:49808 [302]: GET /favicon.ico
+[Sun Jul 19 01:29:16 2026] [::1]:49808 Closing
+[Sun Jul 19 01:29:16 2026] [::1]:49820 Accepted
+[Sun Jul 19 01:29:16 2026] [::1]:49820 [302]: GET /login.php
+[Sun Jul 19 01:29:16 2026] [::1]:49820 Closing
+[Sun Jul 19 01:29:16 2026] [::1]:49822 Accepted
+[Sun Jul 19 01:29:16 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:29:16 2026] [::1]:49822 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:29:16 2026] [::1]:49822 Closing
+[Sun Jul 19 01:34:09 2026] [::1]:56610 Accepted
+[Sun Jul 19 01:34:09 2026] [::1]:56616 Accepted
+[Sun Jul 19 01:34:09 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:34:09 2026] [::1]:56610 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:34:09 2026] [::1]:56610 Closing
+[Sun Jul 19 01:34:09 2026] [::1]:56616 [302]: GET /favicon.ico
+[Sun Jul 19 01:34:09 2026] [::1]:56616 Closing
+[Sun Jul 19 01:34:09 2026] [::1]:56628 Accepted
+[Sun Jul 19 01:34:09 2026] [::1]:56628 [302]: GET /login.php
+[Sun Jul 19 01:34:09 2026] [::1]:56628 Closing
+[Sun Jul 19 01:34:09 2026] [::1]:56630 Accepted
+[Sun Jul 19 01:34:09 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:34:09 2026] [::1]:56630 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:34:09 2026] [::1]:56630 Closing
+[Sun Jul 19 01:34:10 2026] [::1]:56646 Accepted
+[Sun Jul 19 01:34:10 2026] [::1]:56660 Accepted
+[Sun Jul 19 01:34:10 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:34:10 2026] [::1]:56646 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:34:10 2026] [::1]:56646 Closing
+[Sun Jul 19 01:34:10 2026] [::1]:56660 [302]: GET /favicon.ico
+[Sun Jul 19 01:34:10 2026] [::1]:56660 Closing
+[Sun Jul 19 01:34:10 2026] [::1]:56662 Accepted
+[Sun Jul 19 01:34:10 2026] [::1]:56662 [302]: GET /login.php
+[Sun Jul 19 01:34:10 2026] [::1]:56662 Closing
+[Sun Jul 19 01:34:10 2026] [::1]:56672 Accepted
+[Sun Jul 19 01:34:10 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:34:10 2026] [::1]:56672 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:34:10 2026] [::1]:56672 Closing
+[Sun Jul 19 01:34:11 2026] [::1]:56674 Accepted
+[Sun Jul 19 01:34:11 2026] [::1]:56690 Accepted
+[Sun Jul 19 01:34:11 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:34:11 2026] [::1]:56674 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:34:11 2026] [::1]:56674 Closing
+[Sun Jul 19 01:34:11 2026] [::1]:56690 [302]: GET /favicon.ico
+[Sun Jul 19 01:34:11 2026] [::1]:56690 Closing
+[Sun Jul 19 01:34:11 2026] [::1]:56698 Accepted
+[Sun Jul 19 01:34:11 2026] [::1]:56698 [302]: GET /login.php
+[Sun Jul 19 01:34:11 2026] [::1]:56698 Closing
+[Sun Jul 19 01:34:11 2026] [::1]:56702 Accepted
+[Sun Jul 19 01:34:11 2026] PHP Warning:  Undefined array key "QUERY_STRING" in /home/reihankhadafi/Codingan/banksampah/admin/sidebar.php on line 4
+[Sun Jul 19 01:34:11 2026] [::1]:56702 [200]: GET /admin/dashboard.php
+[Sun Jul 19 01:34:11 2026] [::1]:56702 Closing
