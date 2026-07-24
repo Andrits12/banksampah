@@ -45,65 +45,24 @@ $data_penjualan = array_column($pendapatan_bulanan, 'penjualan');
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        .sidebar {
-            min-height: 100vh;
-            background: #2d3436;
-        }
-        .sidebar .nav-link {
-            color: #dfe6e9;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin: 2px 0;
-        }
-        .sidebar .nav-link:hover {
-            background: #34495e;
-            color: white;
-        }
-        .sidebar .nav-link.active {
-            background: #00b894;
-            color: white;
-        }
-        .sidebar .nav-link i {
-            margin-right: 10px;
-        }
-        .sidebar .nav .nav .nav-link {
-            padding-left: 40px;
-            font-size: 14px;
-        }
-        .stat-card {
-            border-radius: 10px;
-            padding: 20px;
-            color: white;
-        }
-        .stat-card .number {
-            font-size: 28px;
-            font-weight: bold;
-        }
-        .chart-card {
-            border-radius: 10px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-            margin-bottom: 20px;
-        }
-        .chart-card .card-header {
-            background: #f8f9fa;
-            border-bottom: 2px solid #e9ecef;
-        }
-        .chart-container {
-            position: relative;
-            height: 350px;
-        }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <?php include 'sidebar.php'; ?>
-            
-            <main class="col-md-10 ms-sm-auto px-md-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2"><i class="bi bi-arrow-up-circle text-success"></i> Pendapatan</h1>
+    <div class="wrapper">
+        <?php include 'sidebar.php'; ?>
+        <main class="main-content">
+            <div class="topbar">
+                <button class="hamburger-btn" onclick="openSidebar()" id="hamburgerBtn" title="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="page-title">Pendapatan</h5>
+                <div class="topbar-right">
+                    <span class="badge-role"><?= ucfirst($_SESSION['role']) ?></span>
                 </div>
+            </div>
+            <div class="page-content">
+                
 
                 <!-- Statistik -->
                 <div class="row mb-4">

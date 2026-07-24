@@ -26,48 +26,30 @@ $sampah = $pdo->query("SELECT * FROM sampah ORDER BY nama_sampah")->fetchAll();
     <title>Data Harga</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
-    <style>
-        .sidebar {
-            min-height: 100vh;
-            background: #2d3436;
-        }
-        .sidebar .nav-link {
-            color: #dfe6e9;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin: 2px 0;
-        }
-        .sidebar .nav-link:hover {
-            background: #34495e;
-            color: white;
-        }
-        .sidebar .nav-link.active {
-            background: #00b894;
-            color: white;
-        }
-        .sidebar .nav-link i {
-            margin-right: 10px;
-        }
-        .harga-card {
-            transition: transform 0.3s;
-        }
-        .harga-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container-fluid">
+    <div class="container-fluid-removed">
         <div class="row">
             <!-- Sidebar -->
             <?php include 'sidebar.php'; ?>
 
             <!-- Main Content -->
-            <main class="col-md-10 ms-sm-auto px-md-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2">Data Harga Sampah</h1>
+            <div class="wrapper">
+        <?php include 'sidebar.php'; ?>
+        <main class="main-content">
+            <div class="topbar">
+                <button class="hamburger-btn" onclick="openSidebar()" id="hamburgerBtn" title="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="page-title">Harga</h5>
+                <div class="topbar-right">
+                    <span class="badge-role"><?= ucfirst($_SESSION['role']) ?></span>
                 </div>
+            </div>
+            <div class="page-content">
+                
 
                 <?php if (isset($_SESSION['success'])): ?>
                     <div class="alert alert-success alert-dismissible fade show">

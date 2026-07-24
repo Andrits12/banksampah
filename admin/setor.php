@@ -119,75 +119,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['a
     <title>Setor Sampah</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
-    <style>
-        .sidebar {
-            min-height: 100vh;
-            background: #2d3436;
-        }
-        .sidebar .nav-link {
-            color: #dfe6e9;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin: 2px 0;
-        }
-        .sidebar .nav-link:hover {
-            background: #34495e;
-            color: white;
-        }
-        .sidebar .nav-link.active {
-            background: #00b894;
-            color: white;
-        }
-        .sidebar .nav-link i {
-            margin-right: 10px;
-        }
-        .success-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-        }
-        .success-modal {
-            background: white;
-            border-radius: 15px;
-            padding: 40px;
-            max-width: 500px;
-            width: 90%;
-            animation: slideDown 0.5s ease;
-        }
-        @keyframes slideDown {
-            from {
-                transform: translateY(-100px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container-fluid">
+    <div class="container-fluid-removed">
         <div class="row">
             <!-- Sidebar -->
             <?php include 'sidebar.php'; ?>
 
             <!-- Main Content -->
-            <main class="col-md-10 ms-sm-auto px-md-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2">Setor Sampah</h1>
-                    <div>
-                        <span class="badge bg-success"><?= $_SESSION['role'] ?></span>
-                        <span class="badge bg-primary"><?= $_SESSION['nama'] ?></span>
-                    </div>
+            <div class="wrapper">
+        <?php include 'sidebar.php'; ?>
+        <main class="main-content">
+            <div class="topbar">
+                <button class="hamburger-btn" onclick="openSidebar()" id="hamburgerBtn" title="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="page-title">Setor</h5>
+                <div class="topbar-right">
+                    <span class="badge-role"><?= ucfirst($_SESSION['role']) ?></span>
                 </div>
+            </div>
+            <div class="page-content">
+                
 
                 <?php if (isset($_SESSION['error'])): ?>
                     <div class="alert alert-danger alert-dismissible fade show">

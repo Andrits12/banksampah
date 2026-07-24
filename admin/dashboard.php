@@ -113,97 +113,24 @@ $transaksiTerbaru = $pdo->query("
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        .sidebar {
-            min-height: 100vh;
-            background: #2d3436;
-        }
-        .sidebar .nav-link {
-            color: #dfe6e9;
-            padding: 10px 20px;
-            border-radius: 5px;
-            margin: 2px 0;
-        }
-        .sidebar .nav-link:hover {
-            background: #34495e;
-            color: white;
-        }
-        .sidebar .nav-link.active {
-            background: #00b894;
-            color: white;
-        }
-        .sidebar .nav-link i {
-            margin-right: 10px;
-        }
-        .sidebar .nav .nav .nav-link {
-            padding-left: 40px;
-            font-size: 14px;
-        }
-        .stat-card {
-            border-radius: 10px;
-            padding: 20px;
-            color: white;
-            transition: transform 0.3s;
-        }
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-        .stat-card .number {
-            font-size: 28px;
-            font-weight: bold;
-        }
-        .stat-card .label {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        .stat-card i {
-            font-size: 36px;
-            opacity: 0.5;
-        }
-        .chart-card {
-            border-radius: 10px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-            margin-bottom: 20px;
-            border: none;
-        }
-        .chart-card .card-header {
-            background: #f8f9fa;
-            border-bottom: 2px solid #e9ecef;
-            padding: 15px 20px;
-            border-radius: 10px 10px 0 0;
-        }
-        .chart-card .card-header h5 {
-            margin: 0;
-            font-weight: 600;
-        }
-        .chart-card .card-body {
-            padding: 20px;
-        }
-        .chart-container {
-            position: relative;
-            height: 300px;
-        }
-        .bg-pendapatan { background: linear-gradient(135deg, #00b894 0%, #00cec9 100%); }
-        .bg-pengeluaran { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-        .bg-penjualan { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
-        .bg-saldo { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
-        .bg-nasabah { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
-        .bg-transaksi { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <?php include 'sidebar.php'; ?>
-            
-            <main class="col-md-10 ms-sm-auto px-md-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2">Dashboard</h1>
-                    <div>
-                        <span class="badge bg-success"><?= $_SESSION['role'] ?></span>
-                        <span class="badge bg-primary"><?= $_SESSION['nama'] ?></span>
-                    </div>
+    <div class="wrapper">
+        <?php include 'sidebar.php'; ?>
+        <main class="main-content">
+            <div class="topbar">
+                <button class="hamburger-btn" onclick="openSidebar()" id="hamburgerBtn" title="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="page-title">Dashboard</h5>
+                <div class="topbar-right">
+                    <span class="badge-role"><?= ucfirst($_SESSION['role']) ?></span>
                 </div>
+            </div>
+            <div class="page-content">
+                
 
                 <!-- Statistics Cards -->
                 <div class="row">

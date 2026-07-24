@@ -24,6 +24,7 @@ $transaksi = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>Laporan Bank Sampah</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h2>Laporan Bank Sampah</h2>

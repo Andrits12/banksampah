@@ -1,9 +1,9 @@
 <?php
 // config/database.php
 $host = 'localhost';
-$dbname = 'banksampah';
+$dbname = 'bank_sampah';
 $username = 'root';
-$password = '200205';
+$password = '';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);

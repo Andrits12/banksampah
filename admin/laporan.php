@@ -189,87 +189,23 @@ if ($jenis_laporan == 'keuangan') {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
-    <style>
-        .sidebar { min-height: 100vh; background: #2d3436; }
-        .sidebar .nav-link { color: #dfe6e9; padding: 10px 20px; border-radius: 5px; margin: 2px 0; }
-        .sidebar .nav-link:hover { background: #34495e; color: white; }
-        .sidebar .nav-link.active { background: #00b894; color: white; }
-        .sidebar .nav-link i { margin-right: 10px; }
-        .sidebar .nav .nav .nav-link { padding-left: 40px; font-size: 14px; }
-        
-        .stat-card { border-radius: 10px; padding: 20px; color: white; }
-        .stat-card .number { font-size: 28px; font-weight: bold; }
-        
-        .badge-jenis { padding: 5px 12px; border-radius: 20px; font-size: 12px; }
-        .badge-masuk { background: #d4edda; color: #155724; }
-        .badge-keluar { background: #f8d7da; color: #721c24; }
-        
-        .laporan-header {
-            background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
-            color: white;
-            padding: 20px 30px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        
-        .btn-print { background: #007bff; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; }
-        .btn-print:hover { background: #0056b3; color: white; }
-        .btn-excel { background: #28a745; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; }
-        .btn-excel:hover { background: #1e7e34; color: white; }
-        .btn-pdf { background: #dc3545; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; }
-        .btn-pdf:hover { background: #c82333; color: white; }
-        
-        .menu-laporan {
-            background: white;
-            border-radius: 10px;
-            padding: 10px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
-        .menu-laporan .nav-link {
-            color: #2d3436;
-            border-radius: 0;
-            padding: 12px 25px;
-            border-bottom: 3px solid transparent;
-            text-align: center;
-        }
-        .menu-laporan .nav-link:hover { background: #f8f9fa; }
-        .menu-laporan .nav-link.active {
-            background: transparent;
-            color: #00b894;
-            border-bottom: 3px solid #00b894;
-            font-weight: bold;
-        }
-        .menu-laporan .nav-link i { margin-right: 8px; }
-        .menu-laporan .nav-link small {
-            display: block;
-            font-size: 10px;
-            color: #999;
-            font-weight: normal;
-        }
-        .menu-laporan .nav-link.active small { color: #00b894; }
-        
-        .keuangan-summary .item { text-align: center; padding: 15px; border-radius: 8px; margin-bottom: 10px; }
-        .keuangan-summary .item.pendapatan { background: #d4edda; border-left: 4px solid #28a745; }
-        .keuangan-summary .item.pengeluaran { background: #f8d7da; border-left: 4px solid #dc3545; }
-        .keuangan-summary .item.saldo { background: #d1ecf1; border-left: 4px solid #17a2b8; }
-        .keuangan-summary .item .label { font-size: 14px; color: #6c757d; }
-        .keuangan-summary .item .value { font-size: 22px; font-weight: bold; }
-        
-        .total-row { background: #f8f9fa; font-weight: bold; }
-        .total-row td { border-top: 2px solid #333; }
-        .detail-sampah { font-size: 13px; }
-        .breadcrumb-item a { color: white; text-decoration: none; }
-        .breadcrumb-item a:hover { color: #00b894; }
-        .breadcrumb-item.active { color: #ccc; }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <?php include 'sidebar.php'; ?>
-            
-            <main class="col-md-10 ms-sm-auto px-md-4">
+    <div class="wrapper">
+        <?php include 'sidebar.php'; ?>
+        <main class="main-content">
+            <div class="topbar">
+                <button class="hamburger-btn" onclick="openSidebar()" id="hamburgerBtn" title="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="page-title">Laporan</h5>
+                <div class="topbar-right">
+                    <span class="badge-role"><?= ucfirst($_SESSION['role']) ?></span>
+                </div>
+            </div>
+            <div class="page-content">
                 <!-- Header -->
                 <div class="laporan-header">
                     <div class="d-flex justify-content-between align-items-center">

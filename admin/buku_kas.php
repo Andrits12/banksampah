@@ -44,32 +44,24 @@ foreach ($data_kas as &$d) {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css">
-    <style>
-        .sidebar { min-height: 100vh; background: #2d3436; }
-        .sidebar .nav-link { color: #dfe6e9; padding: 10px 20px; border-radius: 5px; margin: 2px 0; }
-        .sidebar .nav-link:hover { background: #34495e; color: white; }
-        .sidebar .nav-link.active { background: #00b894; color: white; }
-        .sidebar .nav-link i { margin-right: 10px; }
-        .sidebar .nav .nav .nav-link { padding-left: 40px; font-size: 14px; }
-        
-        .header-title { background: linear-gradient(135deg, #0984e3 0%, #74b9ff 100%); color: white; padding: 15px 20px; border-radius: 10px 10px 0 0; }
-        .total-row { background: #f8f9fa; font-weight: bold; }
-        .saldo-awal-row { background: #fff3e0; font-weight: bold; }
-    </style>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="row">
-            <?php include 'sidebar.php'; ?>
-            
-            <main class="col-md-10 ms-sm-auto px-md-4">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2"><i class="bi bi-book text-primary"></i> Buku Kas</h1>
-                    <div>
-                        <span class="badge bg-success"><?= $_SESSION['role'] ?></span>
-                        <span class="badge bg-primary"><?= $_SESSION['nama'] ?></span>
-                    </div>
+    <div class="wrapper">
+        <?php include 'sidebar.php'; ?>
+        <main class="main-content">
+            <div class="topbar">
+                <button class="hamburger-btn" onclick="openSidebar()" id="hamburgerBtn" title="Menu">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h5 class="page-title">Buku Kas</h5>
+                <div class="topbar-right">
+                    <span class="badge-role"><?= ucfirst($_SESSION['role']) ?></span>
                 </div>
+            </div>
+            <div class="page-content">
+                
 
                 <!-- Filter -->
                 <div class="card mb-4">
