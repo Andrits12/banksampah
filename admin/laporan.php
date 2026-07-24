@@ -208,30 +208,36 @@ if ($jenis_laporan == 'keuangan') {
             <div class="page-content">
                 <!-- Header -->
                 <div class="laporan-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h2><i class="bi bi-file-earmark-text"></i> Laporan Bank Sampah</h2>
-                            <nav aria-label="breadcrumb">
-                                <ol class="breadcrumb mb-0">
-                                    <li class="breadcrumb-item"><a href="dashboard.php">Home</a></li>
-                                    <li class="breadcrumb-item active">Laporan</li>
-                                </ol>
-                            </nav>
-                            <small style="color: #ccc;">
-                                <?php 
-                                if ($jenis_laporan == 'setoran' || $jenis_laporan == 'penjualan' || $jenis_laporan == 'kas') {
-                                    echo "Periode: " . date('d F Y', strtotime($tanggal_awal)) . " - " . date('d F Y', strtotime($tanggal_akhir));
-                                } else {
-                                    echo "Bulan: " . date('F Y', strtotime($bulan . '-01'));
-                                }
-                                ?>
-                            </small>
+                    <div class="laporan-meta">
+                        <h2><i class="bi bi-file-earmark-text"></i> Laporan Bank Sampah</h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="dashboard.php">Home</a></li>
+                                <li class="breadcrumb-item active">Laporan</li>
+                            </ol>
+                        </nav>
+                        <div class="period">
+                            <?php 
+                            if ($jenis_laporan == 'setoran' || $jenis_laporan == 'penjualan' || $jenis_laporan == 'kas') {
+                                echo "Periode: " . date('d F Y', strtotime($tanggal_awal)) . " - " . date('d F Y', strtotime($tanggal_akhir));
+                            } else {
+                                echo "Bulan: " . date('F Y', strtotime($bulan . '-01'));
+                            }
+                            ?>
                         </div>
-                        <div>
-                            <button class="btn-print" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
-                            <button class="btn-excel" onclick="alert('Fitur export Excel akan segera ditambahkan')"><i class="bi bi-file-excel"></i> Excel</button>
-                            <button class="btn-pdf" onclick="alert('Fitur export PDF akan segera ditambahkan')"><i class="bi bi-file-pdf"></i> PDF</button>
-                        </div>
+                    </div>
+                    <div class="laporan-actions">
+                        <?php
+                        $export_query = "jenis=$jenis_laporan";
+                        if ($jenis_laporan == 'keuangan') {
+                            $export_query .= "&bulan=$bulan";
+                        } else {
+                            $export_query .= "&tanggal_awal=$tanggal_awal&tanggal_akhir=$tanggal_akhir";
+                        }
+                        ?>
+                        <button class="btn-print" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+                        <a href="export_excel.php?<?= $export_query ?>" class="btn-excel"><i class="bi bi-file-excel"></i> Excel</a>
+                        <a href="export_pdf.php?<?= $export_query ?>" class="btn-pdf"><i class="bi bi-file-pdf"></i> PDF</a>
                     </div>
                 </div>
 
@@ -334,7 +340,7 @@ if ($jenis_laporan == 'keuangan') {
                         <?php endif; ?>
 
                         <?php if (count($data_setoran) > 0): ?>
-                        <div class="table-responsive">
+                        <div class="table-container">
                             <table class="table table-striped table-bordered" id="laporanSetoranTable">
                                 <thead>
                                     <tr>
@@ -417,7 +423,7 @@ if ($jenis_laporan == 'keuangan') {
                         </div>
 
                         <?php if (count($data_penjualan) > 0): ?>
-                        <div class="table-responsive">
+                        <div class="table-container">
                             <table class="table table-striped table-bordered" id="laporanPenjualanTable">
                                 <thead>
                                     <tr>
@@ -480,7 +486,7 @@ if ($jenis_laporan == 'keuangan') {
                         <?php endif; ?>
 
                         <?php if (count($data_kas) > 0): ?>
-                        <div class="table-responsive">
+                        <div class="table-container">
                             <table class="table table-striped table-bordered" id="laporanKasTable">
                                 <thead>
                                     <tr>
@@ -594,7 +600,7 @@ if ($jenis_laporan == 'keuangan') {
 
                         <?php if (count($data_keuangan) > 0): ?>
                         <h6 class="mt-4"><i class="bi bi-list-ul"></i> Detail Transaksi Bulanan</h6>
-                        <div class="table-responsive">
+                        <div class="table-container">
                             <table class="table table-striped table-bordered" id="laporanKeuanganTable">
                                 <thead>
                                     <tr>

@@ -26,13 +26,13 @@ $saldo_running = $saldo_awal_kas ? $saldo_awal_kas['saldo'] : 0;
 $saldo_awal_tampil = $saldo_running;
 
 // Hitung saldo running per baris
-foreach ($data_kas as &$d) {
+foreach ($data_kas as $key => $d) {
     if ($d['jenis'] == 'masuk') {
         $saldo_running += $d['jumlah'];
     } else {
         $saldo_running -= $d['jumlah'];
     }
-    $d['saldo_running'] = $saldo_running;
+    $data_kas[$key]['saldo_running'] = $saldo_running;
 }
 ?>
 <!DOCTYPE html>

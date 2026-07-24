@@ -27,9 +27,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['a
         $stmt = $pdo->prepare("INSERT INTO penarikan (no_penarikan, id_nasabah, id_petugas, jumlah, keterangan) VALUES (?, ?, ?, ?, ?)");
         $stmt->execute([$no_penarikan, $id_nasabah, $id_petugas, $jumlah, $keterangan]);
         
-        // Update saldo
+        // Update saldo nasabah
         $stmt = $pdo->prepare("UPDATE nasabah SET saldo = saldo - ? WHERE id_nasabah = ?");
         $stmt->execute([$jumlah, $id_nasabah]);
+        
+        // Catat di buku kas bank (pengeluaran kas)
+        $no_kas = generateNoTransaksi('KS');
+        $saldo_kas_terakhir = $pdo->query("SELECT saldo FROM buku_kas ORDER BY id_kas DESC LIMIT 1")->fetch();
+        $saldo_kas_baru = ($saldo_kas_terakhir ? $saldo_kas_terakhir['saldo'] : 0) - $jumlah;
+        
+        $stmt_kas = $pdo->prepare("INSERT INTO buku_kas (no_transaksi, tanggal, jenis, kategori, keterangan, jumlah, saldo, id_petugas) VALUES (?, CURDATE(), 'keluar', 'Penarikan Nasabah', ?, ?, ?, ?)");
+        $keterangan_kas = "Penarikan saldo oleh nasabah ID $id_nasabah - " . $keterangan;
+        $stmt_kas->execute([$no_kas, $keterangan_kas, $jumlah, $saldo_kas_baru, $id_petugas]);
         
         $pdo->commit();
         $_SESSION['success'] = "Penarikan berhasil! No. Penarikan: $no_penarikan";

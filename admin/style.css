@@ -758,6 +758,11 @@ img { max-width: 100%; }
 .dataTables_wrapper {
     font-size: 13.5px;
 }
+.dataTables_wrapper > .row:nth-child(2) > .col-sm-12 {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
 .dataTables_wrapper .row {
     margin-bottom: 14px;
     align-items: center;
